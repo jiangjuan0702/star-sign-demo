@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a0a2e" />
+  <title>抽象星座生成器 - 你的灵魂被 AI 暴露的瞬间</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <main id="app">
+
+    <!-- 首页 -->
+    <section id="page-home" class="page page-active">
+      <div class="home-content">
+        <div class="home-emoji">✨🔮✨</div>
+        <h1 class="home-title">宇宙私定星座测试</h1>
+        <p class="home-subtitle">生来不属于十二星座<br/>只拥有独一份抽象星域</p>
+        <div class="home-tagline">
+          <span>· 35 道脑洞灵魂考题</span>
+          <span>· AI 钻进潜意识扒出隐藏本性</span>
+          <span>· 生成独一份专属星座人设海报</span>
+        </div>
+        <button id="btn-start" class="btn btn-primary">开始测试</button>
+        <p class="home-hint">⚠️ 测试结果可能过于真实,请做好心理准备</p>
+      </div>
+    </section>
+
+    <!-- 答题页 -->
+    <section id="page-quiz" class="page">
+      <div class="quiz-header">
+        <div class="quiz-progress">
+          <div id="progress-bar" class="quiz-progress-bar"></div>
+        </div>
+        <div class="quiz-counter">
+          第 <span id="quiz-current">1</span> / <span id="quiz-total">35</span> 题
+        </div>
+      </div>
+      <div class="quiz-body">
+        <h2 id="quiz-question" class="quiz-question"></h2>
+        <div id="quiz-options" class="quiz-options"></div>
+      </div>
+    </section>
+
+    <!-- 加载页 -->
+    <section id="page-loading" class="page">
+      <div class="loading-content">
+        <div class="loading-orbit">
+          <div class="loading-planet"></div>
+          <div class="loading-core">🔮</div>
+        </div>
+        <h2 class="loading-title">AI 正在偷窥你的灵魂...</h2>
+        <p id="loading-status" class="loading-status">读取你的混沌指数中...</p>
+      </div>
+    </section>
+
+    <!-- 结果页 -->
+    <section id="page-result" class="page">
+      <div id="result-card" class="result-card">
+        <div class="result-card-header">
+          <span class="result-badge">抽象星座 No. <span id="result-id"></span></span>
+        </div>
+        <div class="result-name-block">
+          <div id="result-name" class="result-name"></div>
+          <div id="result-title" class="result-title"></div>
+        </div>
+        <div id="result-tagline" class="result-tagline"></div>
+
+        <div class="result-section">
+          <div class="result-section-title">⚡ 你的能量画像</div>
+          <div id="result-radar" class="result-radar"></div>
+        </div>
+
+        <div class="result-section">
+          <div class="result-section-title">🔍 三大特质</div>
+          <ul id="result-traits" class="result-traits"></ul>
+        </div>
+
+        <div class="result-section">
+          <div class="result-section-title">💬 你的口头禅</div>
+          <div id="result-catchphrase" class="result-catchphrase"></div>
+        </div>
+
+        <div class="result-section">
+          <div class="result-section-title">🎭 缘分匹配</div>
+          <div class="result-match">
+            <div class="result-match-item">
+              <div class="result-match-label">💞 命定搭子</div>
+              <div id="result-best" class="result-match-name"></div>
+              <div id="result-best-relation" class="result-match-relation"></div>
+            </div>
+            <div class="result-match-item">
+              <div class="result-match-label">⚔️ 见面就吵</div>
+              <div id="result-worst" class="result-match-name"></div>
+              <div class="result-match-relation">相看两厌</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-card-footer">
+          <span>抽象星座生成器 · 一万个灵魂一万种抽象</span>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="btn-screenshot" class="btn btn-primary">📸 保存图片分享</button>
+        <button id="btn-restart" class="btn btn-secondary">🔄 再生成一个</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- html2canvas CDN(用于截图分享) -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="scripts/data.js"></script>
+  <script src="scripts/generator.js"></script>
+  <script src="scripts/quiz.js"></script>
+  <script src="scripts/result.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+</html>

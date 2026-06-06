@@ -6,7 +6,8 @@
       "PowerShell(node -c \"D:\\\\AI\\\\Code\\\\star-sign-demo\\\\scripts\\\\quiz.js\" 2>&1)",
       "PowerShell(node -c \"D:\\\\AI\\\\Code\\\\star-sign-demo\\\\scripts\\\\result.js\" 2>&1)",
       "PowerShell(node -c \"D:\\\\AI\\\\Code\\\\star-sign-demo\\\\scripts\\\\main.js\" 2>&1)",
-      "PowerShell(Start-Sleep -Milliseconds 800; \\(Invoke-WebRequest -Uri \"http://localhost:5500/\" -UseBasicParsing -TimeoutSec 5\\).StatusCode)"
+      "PowerShell(Start-Sleep -Milliseconds 800; \\(Invoke-WebRequest -Uri \"http://localhost:5500/\" -UseBasicParsing -TimeoutSec 5\\).StatusCode)",
+      "PowerShell($gitPath = Get-ChildItem -Path \"C:\\\\Program Files\\\\Git\\\\bin\" -Filter \"git.exe\" -ErrorAction SilentlyContinue; if \\($gitPath\\) { $gitPath.FullName } else { $altPath = Get-ChildItem -Path \"C:\\\\Program Files \\(x86\\)\\\\Git\\\\bin\" -Filter \"git.exe\" -ErrorAction SilentlyContinue; if \\($altPath\\) { $altPath.FullName } else { \"not found\" } })"
     ]
   }
 }

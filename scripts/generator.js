@@ -197,25 +197,72 @@
   }
 
   // ============================================================
+  // ============================================================
   // 生成 traits 数组(3 条特质)
-  // 从各维度档位的 traits 库里抽
+  // 方案D: 三格式分层 + combo + 极端档位
   // ============================================================
   function generateTraits(dims) {
-    const pool = [];
-    ['energy', 'rational', 'drama', 'social'].forEach(d => {
-      const t = tier(dims[d]);
-      if (t !== 'mid') {
-        const key = `${d}_${t}`;
-        pool.push(...W.traits[key]);
+    var dimOrder = ['energy', 'rational', 'drama', 'social'];
+    var tiers = {};
+    dimOrder.forEach(function(d) { tiers[d] = tier(dims[d]); });
+
+    var extreme = dimOrder.filter(function(d) { return tiers[d] !== 'mid'; });
+
+    // 分格式收集池子
+    var pools = { behavior: [], stats: [], roast: [] };
+
+    dimOrder.forEach(function(d) {
+      var t = tiers[d];
+      if (t === 'mid') return;
+      var key = d + '_' + t;
+      if (W.traits.behavior[key]) {
+        pools.behavior.push.apply(pools.behavior, W.traits.behavior[key]);
+      }
+      if (W.traits.stats[key]) {
+        pools.stats.push.apply(pools.stats, W.traits.stats[key]);
+      }
+      if (W.traits.roast[key]) {
+        pools.roast.push.apply(pools.roast, W.traits.roast[key]);
+      }
+      // 极端分数(|raw|>80)混入extreme条目到stats池
+      if (Math.abs(dims[d]) > 80 && W.traits.extreme && W.traits.extreme[key]) {
+        pools.stats.push.apply(pools.stats, W.traits.extreme[key]);
       }
     });
-    if (pool.length < 3) {
-      // 拉一些通用条目兜底
-      pool.push('日常状态:看上去很正常,内心其实很抽象');
-      pool.push('人生信条:差不多得了,差太多也得了');
-      pool.push('社交风格:你猜我下一句要说啥,我自己也不知道');
+
+    // 从每个格式各抽一条
+    var behavior = pick(pools.behavior);
+    var stats = pick(pools.stats);
+    var roast = pick(pools.roast);
+
+    // Combo: 2+ 个非 mid 维度时, 40% 概率把 stats 位替换成跨维度 combo
+    if (extreme.length >= 2 && W.traits.combo && Math.random() < 0.4) {
+      var shuffled = extreme.slice().sort(function() { return Math.random() - 0.5; });
+      var found = false;
+      for (var i = 0; i < shuffled.length - 1 && !found; i++) {
+        for (var j = i + 1; j < shuffled.length && !found; j++) {
+          var key1 = shuffled[i] + '_' + tiers[shuffled[i]] + '+' + shuffled[j] + '_' + tiers[shuffled[j]];
+          var key2 = shuffled[j] + '_' + tiers[shuffled[j]] + '+' + shuffled[i] + '_' + tiers[shuffled[i]];
+          var comboPool = W.traits.combo[key1] || W.traits.combo[key2];
+          if (comboPool) {
+            stats = pick(comboPool);
+            found = true;
+          }
+        }
+      }
     }
-    return pickN(pool, 3);
+
+    // 兜底
+    var fallbacks = [
+      '日常状态：看上去很正常，内心其实很抽象',
+      '人生信条：差不多得了，差太多也得了',
+      '社交风格：你猜我下一句要说啥，我自己也不知道'
+    ];
+    var result = [];
+    result.push(behavior || fallbacks[0]);
+    result.push(stats || fallbacks[1]);
+    result.push(roast || fallbacks[2]);
+    return result;
   }
 
   // ============================================================
